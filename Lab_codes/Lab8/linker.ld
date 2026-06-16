@@ -1,0 +1,6 @@
+ENTRY(main)
+
+SECTIONS
+{
+	. = 0xB2000000;
+}

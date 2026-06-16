@@ -1,0 +1,147 @@
+
+a.out:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000080000000 <mtrap_handler>:
+    80000000:	1161                	addi	sp,sp,-8
+    80000002:	c016                	sw	t0,0(sp)
+    80000004:	1161                	addi	sp,sp,-8
+    80000006:	c01a                	sw	t1,0(sp)
+    80000008:	1161                	addi	sp,sp,-8
+    8000000a:	c01e                	sw	t2,0(sp)
+    8000000c:	1161                	addi	sp,sp,-8
+    8000000e:	c072                	sw	t3,0(sp)
+    80000010:	1161                	addi	sp,sp,-8
+    80000012:	c076                	sw	t4,0(sp)
+    80000014:	1161                	addi	sp,sp,-8
+    80000016:	c07a                	sw	t5,0(sp)
+    80000018:	1161                	addi	sp,sp,-8
+    8000001a:	c07e                	sw	t6,0(sp)
+    8000001c:	342022f3          	csrr	t0,mcause
+    80000020:	4309                	li	t1,2
+    80000022:	00628e63          	beq	t0,t1,8000003e <illegal_handler>
+    80000026:	430d                	li	t1,3
+    80000028:	02628363          	beq	t0,t1,8000004e <breakpoint_handler>
+    8000002c:	4311                	li	t1,4
+    8000002e:	04628263          	beq	t0,t1,80000072 <loadmis_handler>
+    80000032:	4315                	li	t1,5
+    80000034:	04628763          	beq	t0,t1,80000082 <loadacc_handler>
+    80000038:	4321                	li	t1,8
+    8000003a:	02628363          	beq	t0,t1,80000060 <ecall_handler>
+
+000000008000003e <illegal_handler>:
+    8000003e:	34302cf3          	csrr	s9,mtval
+    80000042:	341022f3          	csrr	t0,mepc
+    80000046:	0291                	addi	t0,t0,4
+    80000048:	34129073          	csrw	mepc,t0
+    8000004c:	a099                	j	80000092 <jump>
+
+000000008000004e <breakpoint_handler>:
+    8000004e:	6531                	lui	a0,0xc
+    80000050:	eef5051b          	addiw	a0,a0,-273
+    80000054:	341022f3          	csrr	t0,mepc
+    80000058:	0291                	addi	t0,t0,4
+    8000005a:	34129073          	csrw	mepc,t0
+    8000005e:	a815                	j	80000092 <jump>
+
+0000000080000060 <ecall_handler>:
+    80000060:	6541                	lui	a0,0x10
+    80000062:	eed5051b          	addiw	a0,a0,-275
+    80000066:	341022f3          	csrr	t0,mepc
+    8000006a:	0291                	addi	t0,t0,4
+    8000006c:	34129073          	csrw	mepc,t0
+    80000070:	a00d                	j	80000092 <jump>
+
+0000000080000072 <loadmis_handler>:
+    80000072:	34302d73          	csrr	s10,mtval
+    80000076:	341022f3          	csrr	t0,mepc
+    8000007a:	0291                	addi	t0,t0,4
+    8000007c:	34129073          	csrw	mepc,t0
+    80000080:	a809                	j	80000092 <jump>
+
+0000000080000082 <loadacc_handler>:
+    80000082:	34302df3          	csrr	s11,mtval
+    80000086:	341022f3          	csrr	t0,mepc
+    8000008a:	0291                	addi	t0,t0,4
+    8000008c:	34129073          	csrw	mepc,t0
+    80000090:	a009                	j	80000092 <jump>
+
+0000000080000092 <jump>:
+    80000092:	4f82                	lw	t6,0(sp)
+    80000094:	0121                	addi	sp,sp,8
+    80000096:	4f02                	lw	t5,0(sp)
+    80000098:	0121                	addi	sp,sp,8
+    8000009a:	4e82                	lw	t4,0(sp)
+    8000009c:	0121                	addi	sp,sp,8
+    8000009e:	4e02                	lw	t3,0(sp)
+    800000a0:	0121                	addi	sp,sp,8
+    800000a2:	4382                	lw	t2,0(sp)
+    800000a4:	0121                	addi	sp,sp,8
+    800000a6:	4302                	lw	t1,0(sp)
+    800000a8:	0121                	addi	sp,sp,8
+    800000aa:	4282                	lw	t0,0(sp)
+    800000ac:	0121                	addi	sp,sp,8
+    800000ae:	30200073          	mret
+
+00000000800000b2 <ucode>:
+    800000b2:	0000                	unimp
+    800000b4:	0000                	unimp
+    800000b6:	9002                	ebreak
+    800000b8:	00000297          	auipc	t0,0x0
+    800000bc:	ffa28293          	addi	t0,t0,-6 # 800000b2 <ucode>
+    800000c0:	0002b283          	ld	t0,0(t0)
+    800000c4:	4281                	li	t0,0
+    800000c6:	0002b303          	ld	t1,0(t0)
+    800000ca:	00000073          	ecall
+    800000ce:	a001                	j	800000ce <ucode+0x1c>
+	...
+
+Disassembly of section .text.init:
+
+00000000800000d2 <_start>:
+    800000d2:	00011117          	auipc	sp,0x11
+    800000d6:	f2e10113          	addi	sp,sp,-210 # 80011000 <_stack_top>
+    800000da:	00000297          	auipc	t0,0x0
+    800000de:	f2628293          	addi	t0,t0,-218 # 80000000 <mtrap_handler>
+    800000e2:	30529073          	csrw	mtvec,t0
+    800000e6:	6289                	lui	t0,0x2
+    800000e8:	8002829b          	addiw	t0,t0,-2048
+    800000ec:	3002b073          	csrc	mstatus,t0
+    800000f0:	00000297          	auipc	t0,0x0
+    800000f4:	fc228293          	addi	t0,t0,-62 # 800000b2 <ucode>
+    800000f8:	34129073          	csrw	mepc,t0
+    800000fc:	30200073          	mret
+
+Disassembly of section .bss:
+
+0000000080010000 <_stack_low>:
+	...
+
+Disassembly of section .riscv.attributes:
+
+0000000000000000 <.riscv.attributes>:
+   0:	3641                	addiw	a2,a2,-16
+   2:	0000                	unimp
+   4:	7200                	ld	s0,32(a2)
+   6:	7369                	lui	t1,0xffffa
+   8:	01007663          	bgeu	zero,a6,14 <mtrap_handler-0x7fffffec>
+   c:	002c                	addi	a1,sp,8
+   e:	0000                	unimp
+  10:	7205                	lui	tp,0xfffe1
+  12:	3676                	fld	fa2,376(sp)
+  14:	6934                	ld	a3,80(a0)
+  16:	7032                	0x7032
+  18:	5f30                	lw	a2,120(a4)
+  1a:	326d                	addiw	tp,tp,-5
+  1c:	3070                	fld	fa2,224(s0)
+  1e:	615f 7032 5f30      	0x5f307032615f
+  24:	3266                	fld	ft4,120(sp)
+  26:	3070                	fld	fa2,224(s0)
+  28:	645f 7032 5f30      	0x5f307032645f
+  2e:	30703263          	0x30703263
+  32:	0800                	addi	s0,sp,16
+  34:	0a01                	addi	s4,s4,0
+  36:	0b              	Address 0x0000000000000036 is out of bounds.
+
